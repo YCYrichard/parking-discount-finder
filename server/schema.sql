@@ -1,6 +1,10 @@
 -- Parking Discount Finder — Phase 0 schema.
 -- Requires MySQL 5.7.6+ for ST_Distance_Sphere (used by the /malls?near and /nearest queries).
 
+-- Force the connection charset: clients (incl. the MySQL 8.4 CLI) can default to latin1,
+-- which silently double-encodes UTF-8 on load and corrupts Chinese mall names.
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS parking_info
   DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE parking_info;

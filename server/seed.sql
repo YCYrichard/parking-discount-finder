@@ -8,6 +8,8 @@
 --  any public launch.
 -- ============================================================================
 
+SET NAMES utf8mb4;   -- see schema.sql: without this, UTF-8 loads as latin1
+
 USE parking_info;
 
 DELETE FROM malls;   -- cascades to mall_discount_policies
